@@ -1,0 +1,57 @@
+service:
+  id: "zipline-runners"
+  name: "Zipline"
+  provider: "Zipline"
+  category: "devtools"
+  url: "https://zipline.fast"
+  free_tier:
+    type: "always-free"
+    always_free:
+      included: true
+      limits:
+        - "12,000 vCPU-minutes/month on any runner size (6,000 minutes on 2 vCPU)"
+        - "500 GiB of GitHub Actions cache per organization"
+      duration: "Always"
+  regions:
+    note: "The free allowance is the same for every account and is not tied to a region"
+  gotchas:
+    - "Linux x86-64 only: no macOS, Windows, Arm or GPU runners"
+    - "Free minutes are counted per vCPU, so a 4 vCPU runner uses 4 of them each minute"
+    - "When the free minutes run out, jobs wait until a card is added"
+    - "Docker layer cache and sticky disks are billed separately"
+    - "Jobs can run for up to 6 hours"
+  best_for:
+    - "GitHub Actions jobs on Linux"
+    - "Builds and tests that need more than 2 vCPU"
+    - "Private repositories that run out of GitHub-hosted minutes"
+  not_for:
+    - "macOS, Windows or Arm builds"
+    - "Pipelines outside GitHub Actions"
+    - "Long-running services or app hosting"
+  complementary_services:
+    - service_id: "github-actions"
+      notes: "Zipline runs the jobs of GitHub Actions workflows; the workflows stay on GitHub"
+  cost:
+    under_free_tier: "$0"
+    typical_after_free: "$0.001 per vCPU-minute ($0.002 per minute on 2 vCPU)"
+    scaling_trajectory: "Billed by the millisecond, the same rate per vCPU on every size"
+  requirements:
+    credit_card: false
+    phone_verification: false
+    identity_verification: false
+    minimum_age: 18
+  resources:
+    official_docs: "https://zipline.fast/docs"
+    free_tier_page: "https://zipline.fast/pricing"
+    tutorial: "https://zipline.fast/docs/quickstart"
+  metadata:
+    last_verified: "2026-12-28"
+    verified_by: "Zipline (vendor)"
+    source: "Zipline pricing page, documentation and terms"
+    notes: "Submitted by the vendor"
+  flags:
+    time_sensitive: false
+    cost_risk: "low"
+    vendor_lock_in: "low"
+    learning_curve: "low"
+    setup_time: 10
